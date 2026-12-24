@@ -2,6 +2,16 @@ name: Pull Request Labeler
 
 on:
   workflow_call:
+    inputs:
+      sync-labels:
+        description: "Remove labels when matching files are reverted"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pull-requests: write
 
 jobs:
   pr-labeler:
@@ -16,8 +26,11 @@ jobs:
         with:
           repository: andy1uu-projects/.github
           ref: main
+          sparse-checkout: .github/labeler.yml
+          sparse-checkout-cone-mode: false
 
       - name: Run Pull Request Labeler
         uses: actions/labeler@v7
         with:
           configuration-path: .github/labeler.yml
+          sync-labels: ${{ inputs.sync-labels }}
