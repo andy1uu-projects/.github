@@ -1,4 +1,4 @@
-name: GitHubSafe-Settings Sync
+name: GitHub Safe-Settings Sync
 
 on:
   schedule:
@@ -11,7 +11,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  sync:
+  github-safe-settings-sync:
+    name: Sync GitHub Safe-Settings
     runs-on: ubuntu-latest
     steps:
       - name: Checkout org .github repo
