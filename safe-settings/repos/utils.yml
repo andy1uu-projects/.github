@@ -31,3 +31,12 @@ rulesets:
           required_review_thread_resolution: true
           allowed_merge_methods:
             - squash
+
+      # Required status checks to pass before merging
+      - type: required_status_checks
+        parameters:
+          strict_required_status_checks_policy: true
+          do_not_enforce_on_create: false
+          required_status_checks:
+            - context: PR Auto-Labeler / Apply Labels
+              integration_id: 15368 # GitHub Actions app ID
