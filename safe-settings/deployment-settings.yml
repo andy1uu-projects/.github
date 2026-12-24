@@ -1,5 +1,1 @@
-restrictedRepos:
-  exclude:
-    - .github
-
 createCheckRun: false
