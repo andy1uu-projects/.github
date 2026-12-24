@@ -21,7 +21,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: github-community-projects/safe-settings
-          ref: main-enterprise
           path: safe-settings-app
 
       - name: Setup Node.js
