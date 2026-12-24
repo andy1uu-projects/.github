@@ -1,3 +1,5 @@
+rulesets: []
+
 labels:
   # Stack & Area Labels (synced with labeler.yml)
   - name: nextjs
