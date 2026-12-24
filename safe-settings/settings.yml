@@ -40,3 +40,7 @@ labels:
   - name: breaking-change
     color: "B60205"
     description: Introduces incompatible API or behavior changes
+
+  - name: major-update
+    color: "E99695"
+    description: Major dependency version upgrade requiring manual review
