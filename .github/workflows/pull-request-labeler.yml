@@ -4,7 +4,8 @@ on:
   workflow_call:
 
 jobs:
-  labeler:
+  pr-labeler:
+    name: Apply Labels to Pull Request
     runs-on: ubuntu-latest
     permissions:
       contents: read
