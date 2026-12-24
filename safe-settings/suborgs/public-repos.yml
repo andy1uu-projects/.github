@@ -1,8 +1,5 @@
-suborgrepos:
-  - andyluu.vercel.app
-  - chinatown-market
-  - utils
-  - .github
+suborgproperties:
+  - visibility: public
 
 rulesets:
   - name: main-branch-protection
@@ -16,6 +13,10 @@ rulesets:
       ref_name:
         include:
           - refs/heads/main
+        exclude: []
+      repository_name:
+        include:
+          - "~ALL"
         exclude: []
     rules:
       - type: deletion
