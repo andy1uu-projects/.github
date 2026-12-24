@@ -1,14 +1,54 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "$schema": "https://renovatebot.com",
   "extends": [
     "config:recommended",
-    "group:allNonMajor"
+    ":semanticCommits",
+    ":enableVulnerabilityAlerts",
+    "group:monorepos",
+    "group:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
+  "timezone": "America/New_York",
+  "schedule": ["before 6am"],
   "minimumReleaseAge": "1 day",
+  "labels": ["dependencies"],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "rangeStrategy": "bump",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on Saturday"]
+  },
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "description": "Group all non-major updates into a single PR to save CI minutes",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "non-major dependencies",
+      "groupSlug": "all-minor-patch",
       "automerge": true
+    },
+    {
+      "description": "Group Vite+ and Oxc packages together so versions stay aligned",
+      "matchPackageNames": ["vite-plus", "oxlint", "oxfmt", "vitest"],
+      "matchPackagePrefixes": ["@voidzero-dev/", "@oxc-project/"],
+      "groupName": "vite-plus & oxc"
+    },
+    {
+      "description": "Group Next.js and React packages together",
+      "matchPackageNames": ["next", "react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchPackagePrefixes": ["@next/"],
+      "groupName": "nextjs & react"
+    },
+    {
+      "description": "Tidy Go modules after Go dependency updates",
+      "matchManagers": ["gomod"],
+      "postUpdateOptions": ["gomodTidy"]
+    },
+    {
+      "description": "Keep major updates separate and require manual review",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "addLabels": ["major-update"]
     }
   ]
 }
