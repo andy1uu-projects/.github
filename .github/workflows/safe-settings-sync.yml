@@ -1,4 +1,4 @@
-name: Safe-Settings Sync
+name: GitHubSafe-Settings Sync
 
 on:
   schedule:

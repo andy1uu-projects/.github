@@ -1,0 +1,22 @@
+name: Pull Request Labeler
+
+on:
+  workflow_call:
+
+jobs:
+  labeler:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout global .github config
+        uses: actions/checkout@v7
+        with:
+          repository: andy1uu-projects/.github
+          ref: main
+
+      - name: Run Pull Request Labeler
+        uses: actions/labeler@v6
+        with:
+          configuration-path: .github/labeler.yml

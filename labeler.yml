@@ -1,0 +1,65 @@
+nextjs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - next.config.{js,mjs,cjs,ts,mts}
+          - next-env.d.ts
+          - middleware.{ts,tsx,js,jsx}
+          - src/middleware.{ts,tsx,js,jsx}
+          - instrumentation.{ts,js}
+          - src/instrumentation.{ts,js}
+          - app/**/*
+          - src/app/**/*
+          - pages/**/*
+          - src/pages/**/*
+          - public/**/*
+
+go:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.go"
+          - go.mod
+          - go.sum
+          - go.work
+          - go.work.sum
+          - cmd/**/*
+          - internal/**/*
+          - pkg/**/*
+
+vite-plus:
+  - changed-files:
+      - any-glob-to-any-file:
+          - vite.config.{js,mjs,cjs,ts,mts}
+          - vp.config.{js,mjs,cjs,ts,mts}
+          - vitest.config.{js,mjs,cjs,ts,mts}
+          - oxlint.json
+          - .oxlintrc.json
+          - oxfmt.json
+          - .oxfmtrc.json
+          - index.html
+          - src/**/*.{ts,tsx,js,jsx,css,scss}
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/package.json"
+          - pnpm-lock.yaml
+          - pnpm-workspace.yaml
+          - yarn.lock
+          - package-lock.json
+          - go.mod
+          - go.sum
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**/*.{yml,yaml}
+          - .github/actions/**/*
+          - renovate.json
+          - .github/renovate.json
+          - .github/dependabot.yml
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.{md,mdx}"
+          - docs/**/*

@@ -1,0 +1,42 @@
+labels:
+  # Stack & Area Labels (synced with labeler.yml)
+  - name: nextjs
+    color: "000000"
+    description: Changes involving Next.js routes, pages, middleware, or configuration
+
+  - name: go
+    color: "00ADD8"
+    description: Changes to Go source files, modules, or packages
+
+  - name: vite-plus
+    color: "646CFF"
+    description: Changes to Vite+, Vitest, Oxlint/Oxfmt, or frontend source files
+
+  - name: dependencies
+    color: "0366D6"
+    description: Pull requests that update package or module dependencies
+
+  - name: github-actions
+    color: "2088FF"
+    description: Changes to GitHub Actions workflows, actions, or dependency bots
+
+  - name: docs
+    color: "0075CA"
+    description: Documentation and Markdown updates
+
+  # Type & Priority Labels
+  - name: bug
+    color: "D73A4A"
+    description: Something isn't working as expected
+
+  - name: enhancement
+    color: "A2EEEF"
+    description: New feature or improvement request
+
+  - name: chore
+    color: "FEF2C0"
+    description: Maintenance, refactoring, or tooling tasks without functional changes
+
+  - name: breaking-change
+    color: "B60205"
+    description: Introduces incompatible API or behavior changes
