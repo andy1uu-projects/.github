@@ -1,3 +1,6 @@
+suborgrepos:
+  - "*"
+
 rulesets:
   - name: main-branch-protection
     target: branch
@@ -10,6 +13,10 @@ rulesets:
       ref_name:
         include:
           - refs/heads/main
+        exclude: []
+      repository_name:
+        include:
+          - "~ALL"
         exclude: []
     rules:
       - type: deletion
@@ -29,4 +36,4 @@ rulesets:
           strict_required_status_checks_policy: true
           do_not_enforce_on_create: false
           required_status_checks:
-            - context: "PR Auto-Labeler / Apply Labels"
+            - context: PR Auto-Labeler / Apply Labels
