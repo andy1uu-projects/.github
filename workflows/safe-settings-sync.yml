@@ -1,0 +1,45 @@
+name: Safe-Settings Sync
+
+on:
+  schedule:
+    - cron: "0 */4 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "safe-settings/**"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout org .github repo
+        uses: actions/checkout@v4
+
+      - name: Checkout safe-settings app
+        uses: actions/checkout@v4
+        with:
+          repository: github-community-projects/safe-settings
+          ref: main-enterprise
+          path: safe-settings-app
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+
+      - name: Install dependencies
+        working-directory: safe-settings-app
+        run: npm install
+
+      - name: Run full sync
+        working-directory: safe-settings-app
+        run: npm run full-sync
+        env:
+          ADMIN_REPO: .github
+          CONFIG_PATH: safe-settings
+          DEPLOYMENT_CONFIG_FILE: ${{ github.workspace }}/safe-settings/deployment-settings.yml
+          GH_ORG: ${{ vars.ORG_NAME }}
+          APP_ID: ${{ vars.APP_ID }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
