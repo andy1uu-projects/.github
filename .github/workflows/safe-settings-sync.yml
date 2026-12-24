@@ -15,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout org .github repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Checkout safe-settings app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: github-community-projects/safe-settings
           ref: main-enterprise
