@@ -1,5 +1,9 @@
-suborgrepos:
-  - "*"
+suborgproperties:
+  - name: visibility
+    property_values:
+      - public
+    source: system
+
 
 rulesets:
   - name: main-branch-protection
